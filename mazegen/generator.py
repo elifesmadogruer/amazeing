@@ -6,7 +6,7 @@ NORTH = 1
 EAST = 2
 SOUTH = 4
 WEST = 8
-ALL_WALLS = NORTH | EAST | SOUTH | WEST
+ALL_WALLS = NORTH | EAST | SOUTH | WEST 
 
 DIRECTIONS: dict[int, tuple[int, int, int]] = {
     NORTH: (0, -1, SOUTH),
@@ -50,7 +50,6 @@ class MazeGenerator:
             [ALL_WALLS for _ in range(width)]
             for _ in range(height)
         ]
-        self._blocked: set[tuple[int, int]] = set()
 
     def _in_bounds(self, x: int, y: int) -> bool:
         """Return True if the cell (x, y) is inside the grid.
@@ -80,4 +79,32 @@ class MazeGenerator:
         """
         dx, dy, opposite = DIRECTIONS[direction]
         nx, ny = x + dx, y + dy
-        if not self._in_bounds(x, y) or not
+        if not self._in_bounds(x, y) or not self._in_bounds(nx, ny):
+            raise ValueError("cannot remove an outer wall")
+        self._grid[y][x] &= ~direction
+        self._grid[ny][nx] &= ~opposite
+
+    def get_cell(self, x: int, y: int) -> int:
+        """Return the wall bitmask of the cell (x, y).
+
+        Args:
+            x: Column index.
+            y: Row index.
+
+        Returns:
+            An int between 0 and 15.
+
+        Raises:
+            IndexError: If (x, y) is outside the grid.
+        """
+        if not self._in_bounds(x, y):
+            raise IndexError(f"cell ({x}, {y}) is outside the grid")
+        return self._grid[y][x]
+
+    def get_grid(self) -> list[list[int]]:
+        """Return a copy of the grid, row by row.
+
+        Returns:
+            A new list of rows, so changing it does not affect the maze.
+        """
+        return [row[:] for row in self._grid]
