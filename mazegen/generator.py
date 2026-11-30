@@ -6,7 +6,7 @@ NORTH = 1
 EAST = 2
 SOUTH = 4
 WEST = 8
-ALL_WALLS = NORTH | EAST | SOUTH | WEST 
+ALL_WALLS = NORTH | EAST | SOUTH | WEST
 
 DIRECTIONS: dict[int, tuple[int, int, int]] = {
     NORTH: (0, -1, SOUTH),
@@ -50,6 +50,7 @@ class MazeGenerator:
             [ALL_WALLS for _ in range(width)]
             for _ in range(height)
         ]
+        self._blocked: set[tuple[int, int]] = set()
 
     def _in_bounds(self, x: int, y: int) -> bool:
         """Return True if the cell (x, y) is inside the grid.
