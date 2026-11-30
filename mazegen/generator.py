@@ -15,6 +15,18 @@ DIRECTIONS: dict[int, tuple[int, int, int]] = {
     WEST: (-1, 0, EAST),
 }
 
+# "42" as drawn in the subject (p. 9), made of fully closed cells ('#').
+# The empty middle column keeps the centre of the maze open, and no '.'
+# is enclosed by '#' cells, so the pattern never cuts the maze apart.
+PATTERN_42: tuple[str, ...] = (
+    "#...###",
+    "#.....#",
+    "###.###",
+    "..#.#..",
+    "..#.###",
+)
+PATTERN_MARGIN = 1
+
 
 class MazeGenerator:
     """Generate and manage a maze stored as a grid of wall bitmasks.
@@ -82,6 +94,8 @@ class MazeGenerator:
         nx, ny = x + dx, y + dy
         if not self._in_bounds(x, y) or not self._in_bounds(nx, ny):
             raise ValueError("cannot remove an outer wall")
+        if (x, y) in self._blocked or (nx, ny) in self._blocked:
+            raise ValueError("cannot open a wall of the '42' pattern")
         self._grid[y][x] &= ~direction
         self._grid[ny][nx] &= ~opposite
 
@@ -109,3 +123,44 @@ class MazeGenerator:
             A new list of rows, so changing it does not affect the maze.
         """
         return [row[:] for row in self._grid]
+
+    def place_pattern(self) -> bool:
+        """Block the cells that draw "42" in the middle of the maze.
+
+        Blocked cells keep their four walls closed: the generation must
+        skip them. Call this before generating the maze.
+
+        Returns:
+            True if the pattern was placed, False if the maze is too
+            small for it (then no cell is blocked).
+        """
+        pattern_w = len(PATTERN_42[0])
+        pattern_h = len(PATTERN_42)
+        if (self.width < pattern_w + 2 * PATTERN_MARGIN
+                or self.height < pattern_h + 2 * PATTERN_MARGIN):
+            return False
+        left = (self.width - pattern_w) // 2
+        top = (self.height - pattern_h) // 2
+        self._blocked = {
+            (left + col, top + row)
+            for row, line in enumerate(PATTERN_42)
+            for col, mark in enumerate(line)
+            if mark == "#"
+        }
+        return True
+
+    def is_blocked(self, x: int, y: int) -> bool:
+        """Return True if (x, y) is a cell of the "42" pattern.
+
+        Args:
+            x: Column index.
+            y: Row index.
+
+        Returns:
+            True for a pattern cell, False otherwise.
+        """
+        return (x, y) in self._blocked
+
+    def get_blocked(self) -> set[tuple[int, int]]:
+        """Return a copy of the "42" pattern cells as (x, y) pairs."""
+        return set(self._blocked)
