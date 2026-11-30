@@ -3,6 +3,7 @@
 import sys
 
 from maze_config import ConfigError, ConfigReader
+from mazegen.generator import MazeGenerator
 
 
 def main() -> int:
@@ -15,6 +16,17 @@ def main() -> int:
     except ConfigError as err:
         print(f"Error: {err}", file=sys.stderr)
         return 1
+
+    generator = MazeGenerator(config.width, config.height, config.seed)
+    if not generator.place_pattern():
+        print("Error: the maze is too small for the '42' pattern, "
+              "generating it without the pattern", file=sys.stderr)
+    for name, (x, y) in (("ENTRY", config.entry), ("EXIT", config.exit)):
+        if generator.is_blocked(x, y):
+            print(f"Error: {name}={x},{y} is on the '42' pattern, "
+                  f"choose another cell", file=sys.stderr)
+            return 1
+
     print(config)
     return 0
 
