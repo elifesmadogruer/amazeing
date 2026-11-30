@@ -1,0 +1,10 @@
+# A-Maze-ing - default settings
+# PERFECT=True -> single path, no loops
+# PERFECT=False -> Pac-Man board with loops
+WIDTH=20
+HEIGHT=15
+ENTRY=0,0
+EXIT=19,14
+OUTPUT_FILE=maze.txt
+PERFECT=True
+SEED=42
