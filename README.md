@@ -247,4 +247,10 @@ package, and Claude (see below).
   error cases, tests and this README), and to test them against
   `maze_analyzer.py`. Every line was typed, run and checked by hand, and
   changed when it was not clear; we can explain all of it.
-- **edogruer**: TODO
+- **edogruer** used Claude to explain BFS, wheel files, Poetry, how
+  `__init__.py` exposes a package and how git merges work, to help solve
+  the merge conflicts in `mazegen/generator.py`, to check the code against
+  flake8 and mypy (it spotted the grid not being reset in `generate()`),
+  and to write first drafts of the BFS shortest path and the output writer.
+  Every draft was read, run, tested and adapted to the rest of the project;
+  we can explain every part of it.
