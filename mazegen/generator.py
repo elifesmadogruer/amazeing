@@ -223,7 +223,7 @@ class MazeGenerator:
         if (self.width < pattern_w + 2 * PATTERN_MARGIN
                 or self.height < pattern_h + 2 * PATTERN_MARGIN):
             return False
-        left = (self.width - pattern_w) // 2
+        left = self.width // 2 - pattern_w // 2
         top = (self.height - pattern_h) // 2
         self._blocked = {
             (left + col, top + row)
