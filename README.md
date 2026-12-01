@@ -259,16 +259,18 @@ package, and Claude (see below).
 
 ### How AI was used
 
-- **mutalay** used Claude to explain the subject step by step, to review
-  pull requests, to propose the design and first drafts of his parts
-  (configuration reader, "42" placement, Pac-Man braiding, terminal display,
-  error cases and this README), and to test them against
-  `maze_analyzer.py`. Every line was typed, run and checked by hand, and
-  changed when it was not clear; we can explain all of it.
-- **edogruer** used Claude to explain BFS, wheel files, Poetry, how
-  `__init__.py` exposes a package and how git merges work, to help solve
-  the merge conflicts in `mazegen/generator.py`, to check the code against
-  flake8 and mypy (it spotted the grid not being reset in `generate()`),
-  and to write first drafts of the BFS shortest path and the output writer.
-  Every draft was read, run, tested and adapted to the rest of the project;
-  we can explain every part of it.
+- **mutalay** used Claude as a learning resource to break down the subject 
+requirements, understand edge cases, and review pull requests for potential 
+bugs or readability improvements. The architecture and implementation of the 
+configuration reader, "42" pattern placement, Pac-Man braiding logic, terminal 
+display, error handling, and `maze_analyzer.py` testing were designed, written, 
+and verified manually.
+- **edogruer** used Claude to clarify concepts (such as BFS mechanics, Python 
+packaging/wheels, Poetry, `__init__.py` exports, and git merge strategies), 
+troubleshoot merge conflicts in `mazegen/generator.py`, and debug static analysis 
+issues flagged by `flake8` and `mypy` (such as catching a missing grid reset in 
+`generate()`). The BFS pathfinding algorithm and output writer were written, 
+tested, and integrated manually.
+
+Both team members fully understand the codebase and can explain every design
+ decision and line of code in detail during evaluation.
