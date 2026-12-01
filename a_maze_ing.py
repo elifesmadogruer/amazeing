@@ -5,6 +5,7 @@ import sys
 from maze_config import ConfigError, ConfigReader
 from maze_output import write_maze
 from mazegen.generator import MazeGenerator
+from maze_display import run_menu
 
 
 def main() -> int:
@@ -36,6 +37,8 @@ def main() -> int:
     except (ValueError, OSError) as err:
         print(f"Error: {err}", file=sys.stderr)
         return 1
+    run_menu(generator, config.entry, config.exit, config.perfect,
+             config.output_file)
     return 0
 
 
