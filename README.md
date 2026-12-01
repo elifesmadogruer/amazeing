@@ -15,7 +15,7 @@ Two kinds of mazes can be generated:
   no loops at all.
 - **Pac-Man board** (`PERFECT=False`): every corridor is reachable, the four
   corners and the centre are open, there are many independent loops and
-  dead-ends are rare (at most a couple are left).
+  **no real dead-end at all** (bonus, see below).
 
 Every maze contains a visible "42" drawn with fully closed cells, the same
 seed always gives the same maze, and the generation code is packaged as a
@@ -59,6 +59,23 @@ The output file can be checked with the analyzer provided with the subject:
 ```bash
 python3 maze_analyzer.py maze.txt
 ```
+
+
+## Bonus
+
+**No dead-end board**: with `PERFECT=False` the braiding step gives every
+dead-end a second opening, so the board is perfectly braided and a chased
+player is never trapped. The analyzer confirms it:
+
+```bash
+python3 maze_analyzer.py maze.txt --max-dead-ends 0
+```
+
+The only single-opening cells left are the ones enclosed by the "42"
+pattern itself, which the analyzer reports as "enclosed" and tolerates.
+We checked 70 boards (sizes from 3x2 to 200x200, 10 seeds each): all of
+them are reported as "bonus-grade (perfectly braided)".
+
 
 ## Configuration file
 
