@@ -33,10 +33,12 @@ make lint       # flake8 + mypy (subject flags)
 make lint-strict
 make build      # rebuild mazegen-1.0.0-py3-none-any.whl at the repo root
 make clean      # remove caches and build folders
+make shell      # open a shell inside .venv (type exit to leave)
 ```
 
-`run`, `debug`, `lint`, `lint-strict` and `build` create `.venv` first if
-it does not exist yet.
+`run`, `debug`, `lint`, `lint-strict`, `build` and `shell` create `.venv`
+and install the tools first if that was not done yet. They use the tools
+inside `.venv` directly, so there is no need to activate it.
 
 Or directly:
 
