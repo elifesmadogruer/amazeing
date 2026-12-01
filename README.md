@@ -15,7 +15,7 @@ Two kinds of mazes can be generated:
   no loops at all.
 - **Pac-Man board** (`PERFECT=False`): every corridor is reachable, the four
   corners and the centre are open, there are many independent loops and
-  **no dead-end at all** (bonus: `maze_analyzer.py --max-dead-ends 0` passes).
+  dead-ends are rare (at most a couple are left).
 
 Every maze contains a visible "42" drawn with fully closed cells, the same
 seed always gives the same maze, and the generation code is packaged as a
@@ -26,15 +26,17 @@ reusable Python module (`mazegen`).
 Requirements: Python 3.10 or later.
 
 ```bash
-make install    # create .venv and install flake8, mypy, build, pytest
+make install    # create .venv and install flake8, mypy and build
 make run        # python3 a_maze_ing.py config.txt
 make debug      # run the program with pdb
 make lint       # flake8 + mypy (subject flags)
 make lint-strict
-make test       # run the unit tests (pytest)
 make build      # rebuild mazegen-1.0.0-py3-none-any.whl at the repo root
 make clean      # remove caches and build folders
 ```
+
+`run`, `debug`, `lint`, `lint-strict` and `build` create `.venv` first if
+it does not exist yet.
 
 Or directly:
 
@@ -56,7 +58,6 @@ The output file can be checked with the analyzer provided with the subject:
 
 ```bash
 python3 maze_analyzer.py maze.txt
-python3 maze_analyzer.py maze.txt --max-dead-ends 0
 ```
 
 ## Configuration file
@@ -172,7 +173,6 @@ new object with the same seed gives the same sequence of mazes again.
 | `mazegen/generator.py` | `MazeGenerator`: walls, "42", generation, BFS |
 | `maze_output.py` | writes the hexadecimal output file |
 | `maze_display.py` | terminal drawing (ANSI colours) and menu |
-| `tests/` | unit tests (pytest) |
 
 ## Team and project management
 
@@ -182,7 +182,7 @@ new object with the same seed gives the same sequence of mazes again.
   and wall model, perfect maze generation (recursive backtracker), BFS
   shortest path and output file, Python package and license.
 - **mutalay**: configuration reader, "42" pattern placement and size
-  checks, Pac-Man mode (braiding, no dead-end, 3x3 check), terminal display
+  checks, Pac-Man mode (braiding, dead-end removal, 3x3 check), terminal display
   and menu, error handling review, unit tests and README.
 
 Each part was reviewed by the other member through a pull request before
@@ -247,4 +247,10 @@ package, and Claude (see below).
   error cases, tests and this README), and to test them against
   `maze_analyzer.py`. Every line was typed, run and checked by hand, and
   changed when it was not clear; we can explain all of it.
-- **edogruer**: TODO
+- **edogruer** used Claude to explain BFS, wheel files, Poetry, how
+  `__init__.py` exposes a package and how git merges work, to help solve
+  the merge conflicts in `mazegen/generator.py`, to check the code against
+  flake8 and mypy (it spotted the grid not being reset in `generate()`),
+  and to write first drafts of the BFS shortest path and the output writer.
+  Every draft was read, run, tested and adapted to the rest of the project;
+  we can explain every part of it.
