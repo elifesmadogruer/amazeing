@@ -149,7 +149,9 @@ a fully closed cell, used by the "42"). After an empty line come the entry
 
 The whole generation logic is the `MazeGenerator` class in
 `mazegen/generator.py`. It does not depend on the rest of the project
-(configuration, output file or display).
+(configuration, output file or display). Its own documentation is
+`mazegen/README.md`, which is shipped inside the wheel and used as the
+package description.
 
 Install it in another project:
 
@@ -191,8 +193,9 @@ new object with the same seed gives the same sequence of mazes again.
 | `a_maze_ing.py` | entry point: reads the config, generates, writes, shows |
 | `maze_config.py` | reads and checks the configuration file |
 | `mazegen/generator.py` | `MazeGenerator`: walls, "42", generation, BFS |
+| `mazegen/README.md` | documentation of the reusable package (shipped in the wheel) |
 | `maze_output.py` | writes the hexadecimal output file |
-| `maze_display.py` | terminal drawing (ANSI colours) and menu |
+| `maze_display.py` | terminal drawing (thin lines, rounded corners, ANSI colours) and menu |
 
 ## Team and project management
 
@@ -252,7 +255,7 @@ package, and Claude (see below).
 - Wikipedia, *Breadth-first search*:
   https://en.wikipedia.org/wiki/Breadth-first_search
 - Wikipedia, *ANSI escape code*: https://en.wikipedia.org/wiki/ANSI_escape_code
-- Python documentation (`dataclasses`, `random`, `typing`):
+- Python documentation (`random`, `typing`, `os.path`):
   https://docs.python.org/3/
 - PEP 8 and PEP 257: https://peps.python.org/pep-0008/ ,
   https://peps.python.org/pep-0257/
@@ -275,4 +278,4 @@ issues flagged by `flake8` and `mypy` (such as catching a missing grid reset in
 tested, and integrated manually.
 
 Both team members fully understand the codebase and can explain every design
- decision and line of code in detail during evaluation.
+decision and line of code in detail during evaluation.

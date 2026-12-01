@@ -7,7 +7,7 @@ authors = [
     {name = "mutalay"},
 ]
 license = "MIT"
-readme = "README.md"
+readme = "mazegen/README.md"
 requires-python = ">=3.10"
 dependencies = [
 ]

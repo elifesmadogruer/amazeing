@@ -39,7 +39,7 @@ class MazeConfig:
             entry: Entry cell as (x, y).
             exit: Exit cell as (x, y).
             output_file: File the maze is written to.
-            perfect: True for a perfect -maze, False for a Pac-Man board.
+            perfect: True for a perfect maze, False for a Pac-Man board.
             seed: Random seed, or None for a different maze every run.
         """
         self.width = width
