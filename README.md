@@ -129,7 +129,9 @@ a fully closed cell, used by the "42"). After an empty line come the entry
 
 The whole generation logic is the `MazeGenerator` class in
 `mazegen/generator.py`. It does not depend on the rest of the project
-(configuration, output file or display).
+(configuration, output file or display). Its own documentation is
+`mazegen/README.md`, which is shipped inside the wheel and used as the
+package description.
 
 Install it in another project:
 
