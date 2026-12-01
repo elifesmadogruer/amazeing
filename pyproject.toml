@@ -1,0 +1,20 @@
+[project]
+name = "mazegen"
+version = "1.0.0"
+description = "Reusable maze generator with a 42 pattern, Pac-Man mode and BFS solver"
+authors = [
+    {name = "edogruer"},
+    {name = "mutalay"},
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+]
+
+[tool.poetry]
+packages = [{include = "mazegen"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

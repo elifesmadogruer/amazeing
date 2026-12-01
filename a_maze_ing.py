@@ -30,6 +30,11 @@ def main() -> int:
             return 1
 
     generator.generate(config.perfect, *config.entry)
+    if not config.perfect and generator.count_loops() < 2:
+        print("Error: the maze is too small for a Pac-Man board (it needs "
+              "at least two loops), use PERFECT=True or a bigger maze",
+              file=sys.stderr)
+        return 1
     try:
         solution = generator.shortest_path(config.entry, config.exit)
         write_maze(config.output_file, generator, config.entry,
@@ -43,4 +48,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        print("\nInterrupted.", file=sys.stderr)
+        sys.exit(130)

@@ -4,6 +4,7 @@ The reader goes through the whole file and collects every problem it
 finds so the user can fix them all at once instead of one per run.
 """
 
+import os
 from dataclasses import dataclass
 Coord = tuple[int, int]
 
@@ -16,6 +17,7 @@ MANDATORY_KEYS: tuple[str, ...] = (
     "PERFECT",
 )
 OPTIONAL_KEYS: tuple[str, ...] = ("SEED",)
+MAX_SIDE = 200
 
 
 class ConfigError(Exception):
@@ -93,6 +95,9 @@ class ConfigReader:
         geometry_parsed = len(self.problems) == before
         perfect = self._flag("PERFECT")
         output_file = self._text("OUTPUT_FILE")
+        if output_file and (os.path.realpath(output_file)
+                            == os.path.realpath(self.path)):
+            self._complain("OUTPUT_FILE", "must not be the config file")
         seed = self._whole_number("SEED") if "SEED" in self.raw else None
 
         if geometry_parsed:
@@ -188,9 +193,9 @@ class ConfigReader:
     def _check_geometry(self, width: int, height: int,
                         entry: Coord, exit_cell: Coord) -> None:
         """Check sizes and that entry and exit are distinct inner cells."""
-        if width < 1 or height < 1:
+        if not (1 <= width <= MAX_SIDE and 1 <= height <= MAX_SIDE):
             self.problems.append(f"maze size {width}x{height} is not "
-                                 f"possible")
+                                 f"possible (1 to {MAX_SIDE} per side)")
             return
         for key, (x, y) in (("ENTRY", entry), ("EXIT", exit_cell)):
             if not (0 <= x < width and 0 <= y < height):
