@@ -28,7 +28,7 @@ def main() -> int:
                   f"choose another cell", file=sys.stderr)
             return 1
 
-        generator.generate(*config.entry)
+    generator.generate(config.perfect, *config.entry)
     try:
         solution = generator.shortest_path(config.entry, config.exit)
         write_maze(config.output_file, generator, config.entry,
