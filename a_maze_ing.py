@@ -3,6 +3,7 @@
 import sys
 
 from maze_config import ConfigError, ConfigReader
+from maze_output import write_maze
 from mazegen.generator import MazeGenerator
 
 
@@ -27,7 +28,14 @@ def main() -> int:
                   f"choose another cell", file=sys.stderr)
             return 1
 
-    print(config)
+        generator.generate(*config.entry)
+    try:
+        solution = generator.shortest_path(config.entry, config.exit)
+        write_maze(config.output_file, generator, config.entry,
+                   config.exit, solution)
+    except (ValueError, OSError) as err:
+        print(f"Error: {err}", file=sys.stderr)
+        return 1
     return 0
 
 

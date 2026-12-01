@@ -1,6 +1,7 @@
 """Core maze generator using a 4-bit wall bitmask per cell."""
 
 import random
+from collections import deque
 
 NORTH = 1
 EAST = 2
@@ -13,6 +14,13 @@ DIRECTIONS: dict[int, tuple[int, int, int]] = {
     EAST: (1, 0, WEST),
     SOUTH: (0, 1, NORTH),
     WEST: (-1, 0, EAST),
+}
+
+DIRECTION_LETTERS: dict[int, str] = {
+    NORTH: "N",
+    EAST: "E",
+    SOUTH: "S",
+    WEST: "W",
 }
 
 # "42" as drawn in the subject (p. 9), made of fully closed cells ('#').
@@ -235,3 +243,59 @@ class MazeGenerator:
     def get_blocked(self) -> set[tuple[int, int]]:
         """Return a copy of the "42" pattern cells as (x, y) pairs."""
         return set(self._blocked)
+
+    def _can_move(self, x: int, y: int, direction: int) -> bool:
+        """Return True if there is no wall on that side of (x, y).
+
+        Args:
+            x: Column index.
+            y: Row index.
+            direction: One of NORTH, EAST, SOUTH, WEST.
+
+        Returns:
+            True if the wall is open and the neighbour is inside the grid.
+        """
+        dx, dy, _ = DIRECTIONS[direction]
+        if not self._in_bounds(x + dx, y + dy):
+            return False
+        return not self._grid[y][x] & direction
+
+    def shortest_path(self, start: tuple[int, int],
+                      end: tuple[int, int]) -> str:
+        """Find the shortest path from start to end with BFS.
+
+        Args:
+            start: Entry cell as (x, y).
+            end: Exit cell as (x, y).
+
+        Returns:
+            The path as letters N, E, S, W, for example "EESWN".
+
+        Raises:
+            ValueError: If there is no path between the two cells.
+        """
+        came_from: dict[tuple[int, int], tuple[tuple[int, int], int]] = {}
+        queue = deque([start])
+        seen = {start}
+
+        while queue:
+            x, y = queue.popleft()
+            if (x, y) == end:
+                break
+            for direction, (dx, dy, _) in DIRECTIONS.items():
+                nxt = (x + dx, y + dy)
+                if nxt in seen or not self._can_move(x, y, direction):
+                    continue
+                seen.add(nxt)
+                came_from[nxt] = ((x, y), direction)
+                queue.append(nxt)
+
+        if end not in seen:
+            raise ValueError(f"no path from {start} to {end}")
+
+        letters: list[str] = []
+        cell = end
+        while cell != start:
+            cell, direction = came_from[cell]
+            letters.append(DIRECTION_LETTERS[direction])
+        return "".join(reversed(letters))
