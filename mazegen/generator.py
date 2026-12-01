@@ -124,6 +124,77 @@ class MazeGenerator:
         """
         return [row[:] for row in self._grid]
 
+    def _unvisited_neighbours(self, x: int, y: int,
+                              visited: set[tuple[int, int]]) -> list[int]:
+        """Return the directions that lead to a free, unvisited cell.
+
+        Args:
+            x: Column index of the current cell.
+            y: Row index of the current cell.
+            visited: Cells already carved by the algorithm.
+
+        Returns:
+            A list of directions (NORTH, EAST, SOUTH, WEST).
+        """
+        result = []
+        for direction in DIRECTIONS:
+            dx, dy, _ = DIRECTIONS[direction]
+            nx = x + dx
+            ny = y + dy
+            if not self._in_bounds(nx, ny):
+                continue
+            if (nx, ny) in self._blocked:
+                continue
+            if (nx, ny) in visited:
+                continue
+            result.append(direction)
+        return result
+
+    def generate(self, start_x: int = 0, start_y: int = 0) -> None:
+        """Carve a perfect maze with the recursive backtracker algorithm.
+
+        The algorithm walks randomly from cell to cell, breaking walls.
+        When it gets stuck it goes back until it finds a new way.
+        Cells in the blocked set are never touched.
+
+        Args:
+            start_x: Column of the starting cell.
+            start_y: Row of the starting cell.
+
+        Raises:
+            ValueError: If the starting cell is outside or blocked.
+        """
+        if not self._in_bounds(start_x, start_y):
+            raise ValueError("start cell is outside the grid")
+        if (start_x, start_y) in self._blocked:
+            raise ValueError("start cell is blocked")
+
+        self._grid = [
+            [ALL_WALLS for _ in range(self.width)]
+            for _ in range(self.height)
+        ]
+        self._rng = random.Random(self.seed)
+
+        visited = {(start_x, start_y)}
+        stack = [(start_x, start_y)]
+
+        while stack:
+            x, y = stack[-1]
+            options = self._unvisited_neighbours(x, y, visited)
+
+            if not options:
+                stack.pop()
+                continue
+
+            direction = self._rng.choice(options)
+            self._remove_wall(x, y, direction)
+
+            dx, dy, _ = DIRECTIONS[direction]
+            nx = x + dx
+            ny = y + dy
+            visited.add((nx, ny))
+            stack.append((nx, ny))
+
     def place_pattern(self) -> bool:
         """Block the cells that draw "42" in the middle of the maze.
 
