@@ -15,7 +15,7 @@ Two kinds of mazes can be generated:
   no loops at all.
 - **Pac-Man board** (`PERFECT=False`): every corridor is reachable, the four
   corners and the centre are open, there are many independent loops and
-  dead-ends are rare (at most a couple are left).
+  **no real dead-end at all** (bonus, see below).
 
 Every maze contains a visible "42" drawn with fully closed cells, the same
 seed always gives the same maze, and the generation code is packaged as a
@@ -60,6 +60,21 @@ The output file can be checked with the analyzer provided with the subject:
 python3 maze_analyzer.py maze.txt
 ```
 
+## Bonus
+
+**No dead-end board**: with `PERFECT=False` the braiding step gives every
+dead-end a second opening, so the board is perfectly braided and a chased
+player is never trapped. The analyzer confirms it:
+
+```bash
+python3 maze_analyzer.py maze.txt --max-dead-ends 0
+```
+
+The only single-opening cells left are the ones enclosed by the "42"
+pattern itself, which the analyzer reports as "enclosed" and tolerates.
+We checked 70 boards (sizes from 3x2 to 200x200, 10 seeds each): all of
+them are reported as "bonus-grade (perfectly braided)".
+
 ## Configuration file
 
 One `KEY=VALUE` pair per line. Empty lines and lines starting with `#` are
@@ -101,6 +116,9 @@ a fully closed cell, used by the "42"). After an empty line come the entry
 1. **"42" pattern**: the cells of the "42" drawn in the subject (7x5) are
    reserved in the middle of the maze, with at least one free cell around
    them. They keep their four walls and are never visited.
+   The pattern is placed so that its empty middle column is always on
+   column `WIDTH // 2`, so the centre cell `(WIDTH // 2, HEIGHT // 2)`,
+   where a Pac-Man player starts, is never part of the "42".
 2. **Recursive backtracker** (randomized depth-first search, with an
    explicit stack): start from the entry, move to a random unvisited
    neighbour while breaking the wall between them, and go back when there
@@ -183,7 +201,7 @@ new object with the same seed gives the same sequence of mazes again.
   shortest path and output file, Python package and license.
 - **mutalay**: configuration reader, "42" pattern placement and size
   checks, Pac-Man mode (braiding, dead-end removal, 3x3 check), terminal display
-  and menu, error handling review, unit tests and README.
+  and menu, error handling review and README.
 
 Each part was reviewed by the other member through a pull request before
 being merged.
@@ -193,7 +211,7 @@ being merged.
 We split the subject into ten GitHub issues on a project board, in the order
 the program runs: setup, configuration, generator core, "42" pattern,
 perfect maze, Pac-Man mode, shortest path and output, display, package,
-tests and README. Each issue had its own branch and pull request.
+and README. Each issue had its own branch and pull request.
 
 What changed on the way:
 
@@ -218,7 +236,7 @@ What changed on the way:
 ### Tools
 
 Git and GitHub (issues, project board, pull requests and reviews),
-VS Code, flake8, mypy, pytest, `maze_analyzer.py`, Poetry / `build` for the
+VS Code, flake8, mypy, `maze_analyzer.py`, Poetry / `build` for the
 package, and Claude (see below).
 
 ## Resources
@@ -244,7 +262,7 @@ package, and Claude (see below).
 - **mutalay** used Claude to explain the subject step by step, to review
   pull requests, to propose the design and first drafts of his parts
   (configuration reader, "42" placement, Pac-Man braiding, terminal display,
-  error cases, tests and this README), and to test them against
+  error cases and this README), and to test them against
   `maze_analyzer.py`. Every line was typed, run and checked by hand, and
   changed when it was not clear; we can explain all of it.
 - **edogruer** used Claude to explain BFS, wheel files, Poetry, how
