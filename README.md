@@ -193,6 +193,7 @@ new object with the same seed gives the same sequence of mazes again.
 | `a_maze_ing.py` | entry point: reads the config, generates, writes, shows |
 | `maze_config.py` | reads and checks the configuration file |
 | `mazegen/generator.py` | `MazeGenerator`: walls, "42", generation, BFS |
+| `mazegen/README.md` | documentation of the reusable package (shipped in the wheel) |
 | `maze_output.py` | writes the hexadecimal output file |
 | `maze_display.py` | terminal drawing (thin lines, rounded corners, ANSI colours) and menu |
 
