@@ -192,7 +192,7 @@ new object with the same seed gives the same sequence of mazes again.
 | `maze_config.py` | reads and checks the configuration file |
 | `mazegen/generator.py` | `MazeGenerator`: walls, "42", generation, BFS |
 | `maze_output.py` | writes the hexadecimal output file |
-| `maze_display.py` | terminal drawing (ANSI colours) and menu |
+| `maze_display.py` | terminal drawing (thin lines, rounded corners, ANSI colours) and menu |
 
 ## Team and project management
 
@@ -252,7 +252,7 @@ package, and Claude (see below).
 - Wikipedia, *Breadth-first search*:
   https://en.wikipedia.org/wiki/Breadth-first_search
 - Wikipedia, *ANSI escape code*: https://en.wikipedia.org/wiki/ANSI_escape_code
-- Python documentation (`dataclasses`, `random`, `typing`):
+- Python documentation (`random`, `typing`, `os.path`):
   https://docs.python.org/3/
 - PEP 8 and PEP 257: https://peps.python.org/pep-0008/ ,
   https://peps.python.org/pep-0257/
@@ -275,4 +275,4 @@ issues flagged by `flake8` and `mypy` (such as catching a missing grid reset in
 tested, and integrated manually.
 
 Both team members fully understand the codebase and can explain every design
- decision and line of code in detail during evaluation.
+decision and line of code in detail during evaluation.
